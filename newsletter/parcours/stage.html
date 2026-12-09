@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Parcours de Camille (maquette vidéo)</title>
+<style>
+  /* Scène 1920 x 1080 de la vidéo du parcours client : légendes à gauche, téléphone au centre,
+     carte QR à droite. Pilotée par record.js (setStep, setSrc, tap). */
+  @font-face { font-family: "Moinet Titres"; src: url("../../assets/fonts/adobe-devanagari-bold-latin.woff2") format("woff2"); }
+  @font-face { font-family: Jost; src: url("../../assets/fonts/jost-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 300 700; }
+  :root { --rouge: #d71535; --creme: #faf5ec; --encre: #221c19; --bleu: #2a4a96; }
+  html, body { margin: 0; }
+  .s { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--creme); font-family: Jost, sans-serif; color: var(--encre); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background:
+    repeating-linear-gradient(0deg, rgba(42,74,150,.55) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(90deg, rgba(42,74,150,.55) 0 14px, transparent 14px 28px), var(--creme); }
+  .left { position: absolute; left: 110px; top: 110px; width: 640px; }
+  .kicker { display: inline-block; background: var(--rouge); color: #fff; font: 600 22px/1 Jost; padding: 12px 20px; }
+  .title { font: 400 58px/1.05 "Moinet Titres", Georgia, serif; margin: 26px 0 40px; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 54px 1fr; gap: 0 18px; margin: 0 0 20px; opacity: .32; transition: opacity .5s; }
+  .steps li.on { opacity: 1; }
+  .steps li.done { opacity: .55; }
+  .n { width: 44px; height: 44px; background: var(--rouge); color: #fff; font: 400 24px/46px "Moinet Titres", Georgia, serif; text-align: center;
+    clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
+  .steps b { display: block; font-size: 25px; font-weight: 600; line-height: 1.25; }
+  .steps span { display: block; font-size: 19px; line-height: 1.4; color: #5b524c; max-height: 0; overflow: hidden; transition: max-height .6s; }
+  .steps li.on span { max-height: 120px; margin-top: 4px; }
+  .phone { position: absolute; left: 960px; top: 46px; width: 418px; height: 900px; background: #141414; border-radius: 58px; padding: 14px;
+    box-shadow: 0 50px 90px rgba(34,28,25,.32), inset 0 0 0 2px #333; transform-origin: top left; }
+  .screen { position: relative; width: 390px; height: 872px; border-radius: 46px; overflow: hidden; background: #000; }
+  .screen iframe { position: absolute; inset: 0; width: 390px; height: 872px; border: 0; background: #fff; }
+  .notch { position: absolute; top: 10px; left: 50%; width: 112px; height: 30px; margin-left: -56px; background: #000; border-radius: 20px; z-index: 5; }
+  .cam { position: absolute; inset: 0; z-index: 3; background: #2b2723; display: none; }
+  .cam.on { display: block; }
+  .cam .view { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, #6b5b4b 0%, #2b2723 70%); }
+  .cam .mini { position: absolute; left: 50%; top: 50%; width: 300px; transform: translate(-50%, -54%) rotate(-4deg); }
+  .cam .frame { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -62px 0 0 -85px; border: 4px solid transparent; z-index: 2;
+    background: linear-gradient(#ffd84d, #ffd84d) top left / 34px 4px no-repeat, linear-gradient(#ffd84d, #ffd84d) top left / 4px 34px no-repeat,
+      linear-gradient(#ffd84d, #ffd84d) top right / 34px 4px no-repeat, linear-gradient(#ffd84d, #ffd84d) top right / 4px 34px no-repeat,
+      linear-gradient(#ffd84d, #ffd84d) bottom left / 34px 4px no-repeat, linear-gradient(#ffd84d, #ffd84d) bottom left / 4px 34px no-repeat,
+      linear-gradient(#ffd84d, #ffd84d) bottom right / 34px 4px no-repeat, linear-gradient(#ffd84d, #ffd84d) bottom right / 4px 34px no-repeat; opacity: 0; transition: opacity .3s; }
+  .cam.scan .frame { opacity: 1; }
+  .cam .pill { position: absolute; left: 20px; right: 20px; bottom: 120px; background: rgba(255,255,255,.94); border-radius: 16px; padding: 14px 16px; font-size: 15px; color: #111;
+    display: flex; gap: 12px; align-items: center; transform: translateY(20px); opacity: 0; transition: .4s; }
+  .cam.found .pill { transform: none; opacity: 1; }
+  .cam .pill i { width: 32px; height: 32px; border-radius: 8px; background: var(--rouge); flex: none; }
+  .cam .label { position: absolute; top: 60px; left: 0; right: 0; text-align: center; color: #fff; font-size: 15px; opacity: .8; }
+  .card { position: absolute; width: 360px; background: #fff; box-shadow: 0 30px 60px rgba(34,28,25,.22); overflow: hidden; }
+  .card .top { background: var(--rouge); color: #fff; padding: 22px 24px 18px; }
+  .card .top img { width: 74px; display: block; margin-bottom: 10px; }
+  .card h3 { margin: 0; font: 400 30px/1.05 "Moinet Titres", Georgia, serif; }
+  .card .body { padding: 18px 24px 20px; display: grid; grid-template-columns: 1fr 130px; gap: 14px; align-items: center; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.4; color: #3d3531; }
+  .card .qr { width: 130px; }
+  .card .vichy { height: 14px; background:
+    repeating-linear-gradient(0deg, rgba(42,74,150,.6) 0 7px, transparent 7px 14px),
+    repeating-linear-gradient(90deg, rgba(42,74,150,.6) 0 7px, transparent 7px 14px), #fff; }
+  .bigcard { left: 1470px; top: 250px; transform: rotate(3deg); transition: opacity .6s, transform .6s; }
+  .bigcard.off { opacity: 0; transform: rotate(3deg) translateY(30px); }
+  .tag { position: absolute; left: 1470px; top: 196px; font: 500 18px/1 Jost; color: #5b524c; transition: opacity .6s; }
+  .tag.off { opacity: 0; }
+  .tap { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(215,21,53,.35); border: 3px solid rgba(215,21,53,.8);
+    z-index: 6; pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s; }
+  .tap.on { opacity: 1; transform: scale(1); }
+  .skip { position: absolute; inset: 0; z-index: 9; background: var(--encre); color: var(--creme); display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .6s; }
+  .skip.on { opacity: 1; }
+  .skip div { font: 400 72px/1.1 "Moinet Titres", Georgia, serif; }
+  .skip small { display: block; font: 400 28px/1.4 Jost; opacity: .75; margin-top: 16px; }
+  .end { position: absolute; inset: 0; z-index: 10; background: var(--rouge); color: #fff; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .8s; }
+  .end.on { opacity: 1; }
+  .end div { font: 400 76px/1.08 "Moinet Titres", Georgia, serif; max-width: 1300px; }
+  .end small { display: block; font: 400 30px/1.4 Jost; margin-top: 22px; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="s">
+  <div class="left">
+    <span class="kicker">Parcours client</span>
+    <div class="title">Camille, de la boutique au panier en ligne</div>
+    <ol class="steps" id="steps">
+      <li><div class="n">1</div><div><b>En boutique, à Vichy</b><span>Elle achète sa boîte « Lions ». Dans le sac : une carte avec un QR code.</span></div></li>
+      <li><div class="n">2</div><div><b>Elle scanne et s’inscrit</b><span>Prénom, e-mail et consentement : 20 secondes.</span></div></li>
+      <li><div class="n">3</div><div><b>Trois semaines plus tard, à Lyon</b><span>Sa boîte est vide. L’e-mail de Moinet arrive.</span></div></li>
+      <li><div class="n">4</div><div><b>Elle lit la newsletter</b><span>L’e-shop existe, l’histoire des produits, des idées cadeaux.</span></div></li>
+      <li><div class="n">5</div><div><b>Elle rachète en un clic</b><span>Sa boîte « Lions » menthe, livrée chez elle.</span></div></li>
+    </ol>
+  </div>
+
+  <div class="tag" id="tag">La carte glissée dans le sac</div>
+  <div class="card bigcard" id="bigcard">
+    <div class="top"><img src="../../assets/img/logo-moinet.png" alt=""><h3>Recevez Vichy chez vous</h3></div>
+    <div class="body"><p>Scannez ce code pour recevoir nos nouvelles et commander nos spécialités en ligne.</p><img class="qr" src="qr.png" alt=""></div>
+    <div class="vichy"></div>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="screen" id="screen">
+      <div class="notch"></div>
+      <iframe id="f" src="about:blank"></iframe>
+      <div class="cam" id="cam">
+        <div class="view"></div>
+        <div class="label">Appareil photo</div>
+        <div class="card mini">
+          <div class="top"><img src="../../assets/img/logo-moinet.png" alt=""><h3>Recevez Vichy chez vous</h3></div>
+          <div class="body"><p>Scannez ce code pour recevoir nos nouvelles et commander nos spécialités en ligne.</p><img class="qr" src="qr.png" alt=""></div>
+          <div class="vichy"></div>
+        </div>
+        <div class="frame"></div>
+        <div class="pill"><i></i><div><b>Maison Moinet</b><br>Ouvrir la page d’inscription</div></div>
+      </div>
+      <div class="tap" id="tap"></div>
+    </div>
+  </div>
+
+  <div class="skip" id="skip"><div>Trois semaines plus tard<small>À Lyon, chez Camille. Sa boîte « Lions » est vide.</small></div></div>
+  <div class="end" id="end"><div>Une visite en boutique devient une cliente en ligne<small>QR code en boutique, inscription, newsletter, achat : la nouvelle génération reste connectée à Moinet.</small></div></div>
+  <div class="band"></div>
+</div>
+<script>
+  const lis = [...document.querySelectorAll('#steps li')];
+  window.setStep = (k) => lis.forEach((li, i) => { li.classList.toggle('on', i === k - 1); li.classList.toggle('done', i < k - 1); });
+  window.setSrc = (u) => new Promise((r) => { const f = document.getElementById('f'); f.onload = () => r(); f.src = u; });
+  window.cam = (state) => { const c = document.getElementById('cam'); c.className = 'cam ' + state; };
+  window.card = (on) => { document.getElementById('bigcard').classList.toggle('off', !on); document.getElementById('tag').classList.toggle('off', !on); };
+  window.tapAt = (x, y, on) => { const t = document.getElementById('tap'); t.style.left = x + 'px'; t.style.top = y + 'px'; t.classList.toggle('on', on); };
+  window.skip = (on) => document.getElementById('skip').classList.toggle('on', on);
+  window.end = (on) => document.getElementById('end').classList.toggle('on', on);
+</script>
+</body>
+</html>

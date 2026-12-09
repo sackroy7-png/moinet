@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téléphone de Camille (maquette)</title>
+<style>
+  /* Maquette générique d'un téléphone : écran verrouillé avec une notification, puis la boîte de
+     réception. Aucune marque d'application réelle. États pilotés par showLock(), notify(), showInbox(). */
+  @font-face { font-family: Jost; src: url("../../assets/fonts/jost-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 300 700; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, "Segoe UI", Jost, Roboto, sans-serif; }
+  .lock { position: absolute; inset: 0; background: linear-gradient(160deg, #2c3e66 0%, #1b2540 55%, #121726 100%); color: #fff; text-align: center; }
+  .lock .time { font-size: 84px; font-weight: 300; letter-spacing: -2px; margin-top: 92px; line-height: 1; }
+  .lock .date { font-size: 18px; opacity: .85; margin-top: 8px; }
+  .lock .place { font-size: 14px; opacity: .6; margin-top: 4px; }
+  .notif { position: absolute; left: 12px; right: 12px; top: 300px; background: rgba(255,255,255,.92); color: #111; border-radius: 22px; padding: 14px 16px; text-align: left;
+    display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; transform: translateY(-30px) scale(.96); opacity: 0; transition: transform .55s cubic-bezier(.2,.9,.3,1.2), opacity .35s; }
+  .notif.on { transform: none; opacity: 1; }
+  .notif .ic { grid-row: span 3; width: 38px; height: 38px; border-radius: 9px; background: #3b82f6; display: grid; place-items: center; }
+  .notif .ic svg { width: 22px; height: 22px; }
+  .notif .app { font-size: 12px; color: #666; display: flex; justify-content: space-between; }
+  .notif b { font-size: 15px; }
+  .notif .sub { font-size: 14px; line-height: 1.3; }
+  .notif .pre { font-size: 13px; color: #555; line-height: 1.3; grid-column: 2; }
+  .inbox { position: absolute; inset: 0; background: #fff; color: #111; display: none; }
+  .inbox.on { display: block; }
+  .bar { padding: 52px 18px 10px; font-size: 30px; font-weight: 700; border-bottom: 1px solid #eee; }
+  .bar small { display: block; font-size: 13px; color: #888; font-weight: 400; margin-bottom: 2px; }
+  .row { padding: 14px 18px 14px 34px; border-bottom: 1px solid #eee; position: relative; }
+  .row.unread::before { content: ""; position: absolute; left: 14px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: #3b82f6; }
+  .row .top { display: flex; justify-content: space-between; font-size: 15px; }
+  .row .top span { color: #888; font-size: 13px; }
+  .row .s { font-size: 14px; margin-top: 2px; }
+  .row .p { font-size: 13.5px; color: #777; margin-top: 2px; line-height: 1.35; }
+  .row.unread .top b, .row.unread .s { font-weight: 700; }
+  .row.hl { background: #eef4ff; }
+</style>
+</head>
+<body>
+<div class="lock" id="lock">
+  <div class="time">18:42</div>
+  <div class="date">Mardi</div>
+  <div class="place">Lyon</div>
+  <div class="notif" id="notif">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <div class="app"><span>Mail</span><span>maintenant</span></div>
+    <b>Maison Moinet</b>
+    <div class="sub">Votre boîte est vide ? Vichy se livre chez vous</div>
+    <div class="pre">Merci d’être passé nous voir à Vichy…</div>
+  </div>
+</div>
+<div class="inbox" id="inbox">
+  <div class="bar"><small>Mail</small>Boîte de réception</div>
+  <div class="row unread" id="moinet"><div class="top"><b>Maison Moinet</b><span>18:42</span></div><div class="s">Votre boîte est vide ? Vichy se livre chez vous</div><div class="p">Merci d’être passé nous voir à Vichy. Tout ce que vous avez goûté en boutique se commande aussi sur notre site…</div></div>
+  <div class="row"><div class="top"><b>Thomas</b><span>16:05</span></div><div class="s">Ce week-end ?</div><div class="p">On se refait une escapade à deux heures de Lyon ?</div></div>
+  <div class="row"><div class="top"><b>L’agence</b><span>11:30</span></div><div class="s">Planning de la semaine</div><div class="p">Voici le planning des événements de la semaine prochaine.</div></div>
+  <div class="row"><div class="top"><b>Maman</b><span>Hier</span></div><div class="s">Merci pour le coffret !</div><div class="p">Il est magnifique, je garde la boîte…</div></div>
+</div>
+<script>
+  window.notify = () => document.getElementById('notif').classList.add('on');
+  window.showInbox = () => { document.getElementById('lock').style.display = 'none'; document.getElementById('inbox').classList.add('on'); };
+  window.highlight = () => document.getElementById('moinet').classList.add('hl');
+</script>
+</body>
+</html>

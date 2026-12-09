@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recevez Vichy chez vous — Maison Moinet (maquette)</title>
+<style>
+  /* Maquette de la page d'inscription à la lettre, ouverte par le QR code de la carte en boutique.
+     Elle n'enregistre rien : le bouton affiche seulement l'écran de confirmation. */
+  @font-face { font-family: "Moinet Titres"; src: url("../../assets/fonts/adobe-devanagari-bold-latin.woff2") format("woff2"); }
+  @font-face { font-family: Jost; src: url("../../assets/fonts/jost-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 300 700; }
+  :root { --rouge: #d71535; --creme: #faf5ec; --encre: #221c19; --bleu: #2a4a96; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--creme); color: var(--encre); font: 400 16px/1.55 Jost, sans-serif; }
+  header { background: #fff; padding: 52px 18px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--rouge); }
+  header img { width: 64px; }
+  header span { font-size: 13px; line-height: 1.3; color: #5b524c; }
+  .hero { position: relative; height: 190px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; }
+  .vichy { height: 18px; background:
+    repeating-linear-gradient(0deg, rgba(42,74,150,.55) 0 9px, transparent 9px 18px),
+    repeating-linear-gradient(90deg, rgba(42,74,150,.55) 0 9px, transparent 9px 18px), var(--creme); }
+  main { padding: 26px 20px 40px; }
+  h1 { font: 400 32px/1.1 "Moinet Titres", Georgia, serif; margin: 0 0 10px; }
+  p { margin: 0 0 20px; color: #3d3531; }
+  label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 6px; }
+  input[type=text], input[type=email] { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #b9ad9c; background: #fff; font: 400 16px Jost, sans-serif; margin-bottom: 16px; color: var(--encre); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3d3531; margin: 4px 0 22px; }
+  .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--rouge); flex: none; }
+  button { width: 100%; height: 52px; border: 0; background: var(--rouge); color: #fff; font: 600 17px Jost, sans-serif; }
+  .small { font-size: 12.5px; color: #6b6058; margin-top: 14px; }
+  .ok { display: none; text-align: center; padding-top: 10px; }
+  .ok .oct { width: 84px; height: 84px; margin: 6px auto 18px; background: var(--rouge); color: #fff; font: 400 46px/86px "Moinet Titres", Georgia, serif;
+    clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
+  body.done form, body.done .intro { display: none; }
+  body.done .ok { display: block; }
+</style>
+</head>
+<body>
+<header><img src="../../assets/img/logo-moinet.png" alt="Maison Moinet"><span>Confiseur à Vichy<br>depuis 1852</span></header>
+<div class="hero"><img src="../../assets/img/boite-lions.webp" alt=""></div>
+<div class="vichy"></div>
+<main>
+  <div class="intro">
+    <h1>Recevez Vichy chez vous</h1>
+    <p>Merci de votre visite&nbsp;! Laissez votre e-mail pour recevoir nos nouvelles&nbsp;: nos spécialités, leur histoire, et comment les commander en ligne, livrées chez vous.</p>
+  </div>
+  <form onsubmit="event.preventDefault(); document.body.classList.add('done'); document.getElementById('who').textContent = document.getElementById('prenom').value || '';">
+    <label for="prenom">Prénom</label>
+    <input id="prenom" type="text" autocomplete="given-name">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="email">
+    <div class="check"><input id="ok" type="checkbox"><label for="ok" style="font-weight:400;margin:0">J’accepte de recevoir la lettre de la Maison Moinet par e-mail. Je peux me désinscrire à tout moment.</label></div>
+    <button type="submit">Je m’inscris</button>
+  </form>
+  <div class="ok">
+    <div class="oct">✓</div>
+    <h1>Merci <span id="who"></span>&nbsp;!</h1>
+    <p>Votre inscription est confirmée. Vous recevrez bientôt notre lettre&nbsp;: de quoi retrouver le goût de Vichy, même loin de Vichy.</p>
+  </div>
+</main>
+</body>
+</html>

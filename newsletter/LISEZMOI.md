@@ -26,3 +26,16 @@ site le 9 décembre 2026.
 - `fetes-2026-cadeaux.html` : l'e-mail à importer (images dans `img/`, préfixe `f-`).
 - `fetes-2026-cadeaux-demo.html` : un seul fichier, images et police intégrées, pour la montrer à l'écran.
 - `_fetes_cadeaux.py` : régénère les deux fichiers.
+
+## Troisième newsletter : « Votre boîte est vide ? Vichy se livre chez vous » (après visite)
+
+Adaptée à la problématique (séduire une nouvelle génération de clients connectés) et au persona
+Camille, touriste de 32 ans passée par la boutique historique, qui ne sait pas que l'e-shop existe.
+E-mail envoyé à qui s'inscrit en boutique grâce au QR code d'une carte glissée dans le sac.
+Sections : l'e-shop existe (livraison Colissimo Suivi, paiement sécurisé) ; racheter sa boîte « Lions »
+par parfum ; trois spécialités et leur histoire en une phrase ; un souvenir à offrir ; l'histoire de
+la maison depuis 1852 ; la Pastillerie et les réseaux sociaux.
+
+- `apres-visite.html` : l'e-mail à importer (images dans `img/`, préfixes `v-` et `f-`).
+- `apres-visite-demo.html` : un seul fichier, images et police intégrées, pour l'écran.
+- `_apres_visite.py` : régénère les deux fichiers.

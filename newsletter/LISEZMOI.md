@@ -39,3 +39,17 @@ la maison depuis 1852 ; la Pastillerie et les réseaux sociaux.
 - `apres-visite.html` : l'e-mail à importer (images dans `img/`, préfixes `v-` et `f-`).
 - `apres-visite-demo.html` : un seul fichier, images et police intégrées, pour l'écran.
 - `_apres_visite.py` : régénère les deux fichiers.
+
+## Newsletter retenue : « À Noël, offrez un morceau de Vichy » (Noël 2026, persona Camille)
+
+Réunit les deux précédentes : la problématique (faire acheter en ligne une nouvelle génération de
+clients, découverte en boutique) et les fêtes. Envoi début décembre aux clients inscrits en boutique
+grâce au QR code. Sections : l'e-shop existe et livre chez vous ; « À chacun sa boîte » (une idée par
+personne, l'histoire du produit en une phrase) ; petites attentions à moins de 10 € ; « Et pour vous,
+après le réveillon » (racheter sa boîte « Lions ») ; l'histoire depuis 1852 ; boutiques et partage.
+
+- `noel-2026.html` : l'e-mail à importer (images dans `img/`).
+- `noel-2026-demo.html` : un seul fichier, images et police intégrées, pour l'écran.
+- `_noel.py` : régénère les deux fichiers.
+La photo du coffret « Donneuse d'Eau » est recadrée pour masquer une ancienne étiquette (22,90 €),
+le prix actuel étant 24,90 €.

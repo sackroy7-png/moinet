@@ -15,3 +15,14 @@ Avant l'envoi :
 Maquette Figma modifiable (fichier « Maison Moinet — Newsletter fêtes 2026 ») :
 https://www.figma.com/design/FlAD7jRyXFBXs6mvzEf5Zw
 La carte produit y est un composant : changer sa mise en page met à jour les quatre produits.
+
+## Deuxième newsletter : « Cette année, offrez une boîte Moinet » (fêtes)
+
+Plus créative, pensée comme un guide cadeaux : bandeau rouge dans la police de Moinet, le coffret
+« Donneuse d'Eau » ouvert avec ce qu'il contient, puis « À chacun sa boîte » (gourmands, réveillon,
+collectionneurs, moins de 10 €) et les boutiques. Contenus, poids et prix relevés sur les fiches du
+site le 9 décembre 2026.
+
+- `fetes-2026-cadeaux.html` : l'e-mail à importer (images dans `img/`, préfixe `f-`).
+- `fetes-2026-cadeaux-demo.html` : un seul fichier, images et police intégrées, pour la montrer à l'écran.
+- `_fetes_cadeaux.py` : régénère les deux fichiers.
